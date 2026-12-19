@@ -1,7 +1,7 @@
 export const site = {
   name: "浮光note",
   shortName: "浮光",
-  description: "安全技术、CTF 复盘与读书笔记，记录那些值得再想一遍的问题。",
+  description: "Theologian25 的个人笔记，写技术、生活、读书和游戏。",
   author: "Theologian25 · 愚者",
   role: "无可失去的使人变成勇者",
   email: "theologian25@qq.com",
@@ -20,7 +20,6 @@ export const categories: Record<
     description: string;
     cover: string;
     accent: string;
-    share: string;
   }
 > = {
   tech: {
@@ -30,16 +29,14 @@ export const categories: Record<
     description: "渗透测试、CTF 复盘与安全原理，把每一次尝试整理成可复用的经验。",
     cover: "/images/tech.webp",
     accent: "#3ecf8e",
-    share: "50%",
   },
   life: {
     label: "生活",
-    moduleTitle: "城市切片",
-    english: "Field Notes",
-    description: "散步、食物、房间与注意力，记录生活里缓慢发生的变化。",
+    moduleTitle: "生活笔记",
+    english: "LIFE",
+    description: "最近去了哪里，做了什么，又在想些什么。",
     cover: "/images/life.webp",
     accent: "#d8a73e",
-    share: "30%",
   },
   reading: {
     label: "读书",
@@ -48,7 +45,6 @@ export const categories: Record<
     description: "一本书，一段摘录，以及读完之后仍然留下的问题。",
     cover: "/images/reading.webp",
     accent: "#e3342f",
-    share: "10%",
   },
   gaming: {
     label: "游戏",
@@ -57,7 +53,6 @@ export const categories: Record<
     description: "不做流水账，只保存那些真正改变体验的瞬间。",
     cover: "/images/gaming.webp",
     accent: "#9b6bff",
-    share: "10%",
   },
 };
 

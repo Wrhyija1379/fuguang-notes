@@ -21,13 +21,8 @@ const readingPost = grouped.reading[0];
 const gamingPost = grouped.gaming[0];
 const techLead = techPosts[1] ?? techPosts[0];
 const lifeLead = lifePosts[0];
-const highlightedIds = new Set(
-  [featured?.id, techLead?.id, lifeLead?.id, readingPost?.id, gamingPost?.id].filter(
-    (id): id is string => Boolean(id),
-  ),
-);
-const unhighlightedPosts = posts.filter((post) => !highlightedIds.has(post.id));
-const latestPosts = (unhighlightedPosts.length > 0 ? unhighlightedPosts : posts).slice(0, 7);
+const manual = lifePosts.find((post) => post.id === "gk-airbrush-study-guide");
+const latestPosts = posts.slice(0, 5);
 ---
 
 <BaseLayout>
@@ -69,8 +64,7 @@ const latestPosts = (unhighlightedPosts.length > 0 ? unhighlightedPosts : posts)
     <SectionHeading
       id="category-title"
       eyebrow="CONTENT MAP"
-      title="四条持续记录的线"
-      note="技术占据一半篇幅，其他部分保留各自的节奏和观看方式。"
+      title="按主题浏览"
     />
     <div class="category-strip">
       {
@@ -80,7 +74,7 @@ const latestPosts = (unhighlightedPosts.length > 0 ? unhighlightedPosts : posts)
             <a class={`category-tile category-${key}`} href={href(`/category/${key}/`)}>
               <ResponsiveImage src={category.cover} alt="" sizes="(max-width: 680px) 100vw, 28vw" />
               <span class="category-tile-shade" />
-              <div class="category-share">{category.share}</div>
+              <div class="category-share">{grouped[key].length} 篇</div>
               <div class="category-tile-copy">
                 <small>{category.english}</small>
                 <strong>{category.label}</strong>
@@ -98,8 +92,8 @@ const latestPosts = (unhighlightedPosts.length > 0 ? unhighlightedPosts : posts)
       <div class="shell">
         <SectionHeading
           id="tech-title"
-          eyebrow="TECH · 50%"
-          title="编译现场"
+          eyebrow="TECH"
+          title={categories.tech.moduleTitle}
           note="把每一次踩坑、验证和取舍，整理成下一次可以复用的经验。"
           href={href("/category/tech/")}
           inverse={true}
@@ -135,9 +129,9 @@ const latestPosts = (unhighlightedPosts.length > 0 ? unhighlightedPosts : posts)
       <div class="shell">
         <SectionHeading
           id="life-title"
-          eyebrow="LIFE · 30%"
-          title="城市切片"
-          note="不追求攻略感，只留下光线、路线和普通日子里值得记住的部分。"
+          eyebrow={categories.life.english}
+          title={categories.life.moduleTitle}
+          note={categories.life.description}
           href={href("/category/life/")}
         />
         <div class="life-layout">
@@ -150,6 +144,17 @@ const latestPosts = (unhighlightedPosts.length > 0 ? unhighlightedPosts : posts)
             </div>
           </a>
           <div class="life-notes">
+            {manual && lifeLead.id === manual.id && (
+              <a href={href("/downloads/gk-airbrush-study-guide.pdf")} download="GK手办喷涂自学手册.pdf" data-astro-reload>
+                <span>PDF</span>
+                <div>
+                  <time datetime={manual.data.publishedAt.toISOString()}>{formatDate(manual.data.publishedAt).replaceAll("/", ".")}</time>
+                  <h3>下载喷涂自学手册</h3>
+                  <p>24 页，约 3 MB。含 23 份学习资料、四周练习表和笑面教授实操指南。</p>
+                </div>
+                <b aria-hidden="true">↓</b>
+              </a>
+            )}
             {lifePosts.slice(1).map((post, index) => (
               <a href={postHref(post)}>
                 <span>{String(index + 2).padStart(2, "0")}</span>
@@ -173,7 +178,7 @@ const latestPosts = (unhighlightedPosts.length > 0 ? unhighlightedPosts : posts)
         {readingPost && (
           <article class="reading-feature" aria-labelledby="reading-title">
             <header>
-              <span>READING · 10%</span>
+              <span>READING</span>
               <a href={href("/category/reading/")}>全部书评 ↗</a>
             </header>
             <div class="reading-body">
@@ -194,7 +199,7 @@ const latestPosts = (unhighlightedPosts.length > 0 ? unhighlightedPosts : posts)
             <ResponsiveImage src={gamingPost.data.cover} alt={gamingPost.data.coverAlt} sizes="(max-width: 920px) 100vw, 50vw" />
             <div class="game-scanline" aria-hidden="true"></div>
             <header>
-              <span>GAMING · 10%</span>
+              <span>GAMING</span>
               <a href={href("/category/gaming/")}>全部存档 ↗</a>
             </header>
             <div class="gaming-copy">
@@ -220,7 +225,6 @@ const latestPosts = (unhighlightedPosts.length > 0 ? unhighlightedPosts : posts)
           id="latest-title"
           eyebrow="LATEST STORIES"
           title="最近更新"
-          note="按时间排列，优先展示尚未在首页其他模块出现的记录。"
           href={href("/archive/")}
           linkLabel="打开归档"
         />

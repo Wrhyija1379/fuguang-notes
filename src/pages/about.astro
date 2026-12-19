@@ -1,7 +1,10 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import ResponsiveImage from "@/components/ResponsiveImage.astro";
-import { site } from "@/data/site";
+import { getCollection } from "astro:content";
+import { site, categories, categoryOrder } from "@/data/site";
+
+const posts = await getCollection("posts", ({ data }) => !data.draft);
 ---
 
 <BaseLayout title="关于" description={`关于${site.name}和写作者${site.author}。`}>
@@ -26,11 +29,15 @@ import { site } from "@/data/site";
       <h2>我喜欢把安全问题讲清楚，也愿意为读过的书多停留一会。</h2>
       <p>白天学习与练习安全测试，晚上整理 CTF 复盘、漏洞原理和读书时留下的批注。这个博客不是一份履历，也不追求高频更新；它更像一块长期维护的个人知识库。</p>
       <p>技术文章会尽量保留问题发生的背景和决策过程，而不是只给出最终答案。读书笔记则区分"作者说了什么"和"我认为哪里需要打个问号"，因为诚实的批注比复述更重要。</p>
+      <p>生活笔记里，我会写写去了哪里、碰到的趣事，还有平常的一些想法。游戏攻略和通关感想收在游戏栏目里。</p>
       <blockquote>愿意把一件事讲清楚，是我理解的诚意；愿意承认尚未想明白，也是。</blockquote>
       <div class="about-facts">
-        <div><strong>50%</strong><span>安全技术</span></div>
-        <div><strong>30%</strong><span>CTF 复盘</span></div>
-        <div><strong>20%</strong><span>读书笔记</span></div>
+        {categoryOrder.map((key) => (
+          <div>
+            <strong>{posts.filter((post) => post.data.category === key).length} 篇</strong>
+            <span>{categories[key].label}</span>
+          </div>
+        ))}
       </div>
     </div>
   </section>

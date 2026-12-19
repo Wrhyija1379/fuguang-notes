@@ -39,10 +39,17 @@ const related = allPosts
 >
   <article class="article-page" style={`--article-accent:${category.accent}`}>
     <header class="article-hero">
-      <ResponsiveImage src={post.data.cover} alt={post.data.coverAlt} sizes="100vw" loading="eager" fetchpriority="high" />
+      {post.data.coverAvif ? (
+        <picture>
+          <source srcset={href(post.data.coverAvif)} type="image/avif" />
+          <ResponsiveImage src={post.data.cover} alt={post.data.coverAlt} sizes="100vw" loading="eager" fetchpriority="high" />
+        </picture>
+      ) : (
+        <ResponsiveImage src={post.data.cover} alt={post.data.coverAlt} sizes="100vw" loading="eager" fetchpriority="high" />
+      )}
       <div class="article-hero-overlay"></div>
       <div class="shell article-hero-inner">
-        <a class="article-category" href={href(`/category/${post.data.category}/`)}>{category.label} · {category.moduleTitle}</a>
+        <a class="article-category" href={href(`/category/${post.data.category}/`)}>{category.moduleTitle.startsWith(category.label) ? category.moduleTitle : `${category.label} · ${category.moduleTitle}`}</a>
         <h1>{post.data.title}</h1>
         <p>{post.data.summary}</p>
         <div class="article-meta">

@@ -1553,6 +1553,7 @@ h3 {
 }
 
 .article-hero > img,
+.article-hero > picture,
 .article-hero-overlay {
   position: absolute;
   inset: 0;
@@ -1560,7 +1561,10 @@ h3 {
   height: 100%;
 }
 
-.article-hero > img {
+.article-hero > img,
+.article-hero > picture img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   filter: saturate(0.75) contrast(1.08);
 }
@@ -1709,6 +1713,52 @@ h3 {
   margin: 0;
   color: inherit;
 }
+
+.article-prose picture { display: block; }
+.article-prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 34px auto;
+  border-radius: 6px;
+}
+
+.article-prose figure { margin: 36px 0; }
+.article-prose figcaption {
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  text-align: center;
+  opacity: .72;
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.article-prose table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: var(--display);
+  margin: 28px 0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.article-prose th, .article-prose td {
+  border-bottom: 1px solid var(--line-strong);
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 12px;
+}
+
+.article-prose th {
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  letter-spacing: .08em;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.article-prose td { color: var(--ink-soft); }
 
 .article-prose pre {
   max-width: 100%;
@@ -2178,7 +2228,7 @@ h3 {
 
 .about-facts {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border-block: 1px solid var(--line-strong);
 }
 
@@ -2193,7 +2243,7 @@ h3 {
   padding-left: 20px;
 }
 
-.about-facts div:nth-child(2) {
+.about-facts div + div {
   padding-left: 20px;
 }
 
@@ -2400,7 +2450,7 @@ h3 {
   .about-content { grid-template-columns: 1fr; gap: 54px; }
   .about-copy h2 { font-size: 31px; }
   .about-facts { grid-template-columns: 1fr; }
-  .about-facts div, .about-facts div:nth-child(2), .about-facts div:last-child { padding: 15px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .about-facts div, .about-facts div + div, .about-facts div:last-child { padding: 15px 0; border-right: 0; border-bottom: 1px solid var(--line); }
   .about-facts div:last-child { border-bottom: 0; }
 }
 

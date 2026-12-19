@@ -147,7 +147,7 @@ const isCurrent = (target: string) => isCurrentPath(path, target);
 
   async function loadSearchIndex(): Promise<SearchIndex> {
     if (!searchIndexPromise) {
-      searchIndexPromise = fetch(`${import.meta.env.BASE_URL}search-index.json`)
+      searchIndexPromise = fetch(`${import.meta.env.BASE_URL.replace(/\/$/, "")}/search-index.json`)
         .then((res) => { if (!res.ok) throw new Error(String(res.status)); return res.json(); })
         .then((docs: SearchDoc[]) => buildIndex(docs))
         .catch((error) => { searchIndexPromise = null; throw error; });
@@ -240,7 +240,6 @@ const isCurrent = (target: string) => isCurrentPath(path, target);
     const empty = document.querySelector<HTMLElement>("[data-search-empty]");
     const openButton = document.querySelector<HTMLButtonElement>("[data-search-open]");
     const closeButton = document.querySelector<HTMLButtonElement>("[data-search-close]");
-    const total = Number(count?.dataset.total ?? 0);
 
     if (dialog && searchInput && openButton && list) {
       let previouslyFocused: HTMLElement | null = null;
@@ -264,7 +263,7 @@ const isCurrent = (target: string) => isCurrentPath(path, target);
           fragment.append(anchor);
         }
         list.replaceChildren(fragment);
-        if (count) count.textContent = query ? `找到 ${docs.length} 篇文章` : `全部 ${total} 篇文章`;
+        if (count) count.textContent = query ? `找到 ${docs.length} 篇文章` : `全部 ${docs.length} 篇文章`;
         if (empty) empty.hidden = docs.length !== 0;
       };
 

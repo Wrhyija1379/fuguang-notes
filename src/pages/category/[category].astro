@@ -19,13 +19,13 @@ const posts = sortPosts(
 const lead = posts[0];
 ---
 
-<BaseLayout title={`${category.label} · ${category.moduleTitle}`} description={category.description} image={category.cover}>
+<BaseLayout title={category.moduleTitle.startsWith(category.label) ? category.moduleTitle : `${category.label} · ${category.moduleTitle}`} description={category.description} image={category.cover}>
   <header class={`category-hero category-page-${key}`} style={`--category-accent:${category.accent}`}>
     <ResponsiveImage src={category.cover} alt="" sizes="100vw" loading="eager" fetchpriority="high" />
     <div class="category-hero-overlay"></div>
     <div class="shell category-hero-inner">
       <div>
-        <span>{category.english} / {category.share}</span>
+        <span>{category.english}</span>
         <h1>{category.moduleTitle}</h1>
         <p>{category.description}</p>
       </div>
@@ -35,8 +35,8 @@ const lead = posts[0];
 
   <section class="category-posts shell section-space">
     <header class="category-posts-head">
-      <span>{String(posts.length).padStart(2, "0")} STORIES</span>
-      <h2>这一方向的全部记录</h2>
+      <span>共 {posts.length} 篇</span>
+      <h2>全部笔记</h2>
     </header>
     {lead && (
       <a class="category-lead" href={postHref(lead)}>
