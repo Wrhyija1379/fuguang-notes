@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>浮光note</title>
-    <description>安全技术、CTF 复盘与读书笔记，记录那些值得再想一遍的问题。</description>
+    <description>Theologian25 的个人笔记，写技术、生活、读书和游戏。</description>
     <link>https://wrhyija1379.github.io/fuguang-notes/</link>
     <atom:link href="https://wrhyija1379.github.io/fuguang-notes/rss.xml" rel="self" type="application/rss+xml" />
     <language>zh-CN</language>
